@@ -108,6 +108,7 @@ test('the Auth0 client defaults to the prod audience and reads no other env at i
       audience: 'https://favorchurch.au.auth0.com/userinfo',
       scope: 'openid profile email',
     },
+    session: { rolling: true, inactivityDuration: 30 * 24 * 60 * 60, absoluteDuration: 365 * 24 * 60 * 60 },
   });
   assert.equal(loaded.AUTH0_AUDIENCE, 'https://favorchurch.au.auth0.com/userinfo');
 });
