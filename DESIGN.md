@@ -213,18 +213,20 @@ No look for this app is stamped, so no row has a stamped rule. The last column i
 | KD7 | Dialog backdrops | 60% black (route dialog) and 80% black (confirm dialog) | No majority |
 | KD8 | Landing staff card | Google "G" icon on the tile and button | Sign-in goes through the shared Favor login (see README), and the login page shows a generic sign-in icon |
 | KD9 | Items page loading skeleton | Four stat tiles that the loaded page does not have | Loaded page: header, filter panel, grid |
-| KD10 | Side rail "Public Catalog" link | Opens `/catalog`, which redirects to the landing page | The public catalog is off. `PublicCatalogResults`, `PublicItemCard`, `PublicItemDetails` and the default export of `PublicCatalogControls` are not rendered by any route |
+| KD10 | Side rail "Public Catalog" link | Opens `/catalog`, which redirects to the landing page | The public catalog is off. The components `PublicCatalogResults`, `PublicItemCard`, `PublicItemDetails` and `PublicCatalogControls` are not rendered by any route. `RangeCalendar`, exported from the same file as `PublicCatalogControls`, is live |
 | KD11 | Landing copy | "catalogue" | "Catalog" everywhere else |
 
 ## Do and don't
 
-- Do use the token classes from `globals.css`. Don't add new hex values in components.
-- Do keep one accent. Orange marks actions and the active state. Yellow, green and red are for item status and danger only.
+These are guidance for keeping new screens in line with the patterns above. They are written from what the code does today. Rico has not stamped them, and nothing in the code enforces them.
+
+- Do use the token classes from `globals.css`. Today the only hex values in components are the toast colours in `src/app/layout.tsx`, the manifest colours, and the Google icon on the landing page.
+- Do keep one accent. Orange marks actions and the active state. Yellow, green and red mark item status and danger.
 - Do use the 10px uppercase label style for field labels, table headers and chips.
-- Do give every save, delete and upload a toast, and every delete a confirm dialog.
+- Do follow the save and delete pattern in use: item saves and deletes (`ItemForm.tsx`, `ItemCard.tsx`) and category and venue saves and deletes (settings page) report through `toast.promise`, and deletes in the item form, item card and settings page, plus the archive action on the cleanup page, first open the confirm dialog.
 - Do keep the orange rail for admin navigation, and the 64px orange header below `lg`.
-- Don't add a dark theme or a second font without a decision from Rico.
-- Don't show item details on public pages. The landing page only explains how to ask.
+- The app has one light theme and one font. A dark theme or a second font would be a change to the look, which `AGENTS.md` says updates this file in the same pull request.
+- Public pages show no item details today. README records that the public cannot browse the catalog.
 - Don't copy the rows in "Known differences" into new screens.
 
 ## Not verified
