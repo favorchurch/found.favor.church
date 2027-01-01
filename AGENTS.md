@@ -15,3 +15,10 @@ Exercise engineering judgment, address genuine issues, and comply with existing 
 
 To use it, post `/review` as the first line of a PR comment (`gh pr comment <n> --body "/review"`). Personal, local, subagent and other review mechanisms remain valid. Pending reviews, service failures and exhausted subscriptions do not by themselves block a merge. If someone explicitly asks for a particular review workflow for a task, follow that request for that task only.
 <!-- favor-review-policy:end -->
+
+## Design system
+
+- Read [DESIGN.md](DESIGN.md) before you design or change any screen, and follow it.
+- If Rico decides something that conflicts with it, follow Rico, and update DESIGN.md in the same pull request with the date and his words.
+- A change to the look updates DESIGN.md in the same pull request. A gold-stamped design updates it when it is built, not before.
+- Finished docs are listed in `docs/history.jsonl`. Read one with `git show <last_commit>:<path>`.
