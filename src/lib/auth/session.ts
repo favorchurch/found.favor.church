@@ -29,6 +29,8 @@ export async function keepRockPersonIdClaim(session: SessionData): Promise<Sessi
  * AUTH0_AUDIENCE is optional and falls back to the prod default.
  */
 export const auth0 = new Auth0Client({
+  // Long sign-ins (rock-security go packet 2026-12-15): 30 d idle, 1 year absolute.
+  session: { rolling: true, inactivityDuration: 30 * 24 * 60 * 60, absoluteDuration: 365 * 24 * 60 * 60 },
   beforeSessionSaved: keepRockPersonIdClaim,
   authorizationParameters: {
     audience: AUTH0_AUDIENCE,
